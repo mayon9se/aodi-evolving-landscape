@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>演化地景：當沿海城市學會「與海共生」｜空間設計科普簡報</title>
+  <style>
+    :root {
+      --bg-sand: #f4f1ea;
+      --surface: #ffffff;
+      --ink: #172630;
+      --muted: #51636f;
+      --ocean: #0f3b52;
+      --teal: #1c7282;
+      --teal-soft: #e6f3f5;
+      --marsh: #3f7652;
+      --marsh-soft: #e9f3ec;
+      --amber: #c76514;
+      --amber-soft: #fdf0e4;
+      --border: #dde3e6;
+      --shadow: 0 14px 36px rgba(15, 44, 62, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-sand);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 28px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ocean);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--marsh));
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(15, 59, 82, 0.1);
+      z-index: 30;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--teal), var(--marsh));
+      transition: width 0.35s ease;
+    }
+
+    .page-badge {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 86px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1120px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 42px 48px;
+      min-height: 540px;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .kicker.warn { color: var(--amber); }
+    .kicker.green { color: var(--marsh); }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.25;
+      color: var(--ocean);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      line-height: 1.3;
+      color: var(--ocean);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .lead {
+      font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 78ch;
+    }
+
+    /* Cover slide */
+    .slide-cover {
+      background:
+        radial-gradient(circle at 92% 14%, rgba(28, 114, 130, 0.14), transparent 40%),
+        radial-gradient(circle at 8% 88%, rgba(63, 118, 82, 0.14), transparent 42%),
+        var(--surface);
+      padding: 54px 56px;
+    }
+
+    .cover-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: var(--teal-soft);
+      color: var(--ocean);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card.teal { background: var(--teal-soft); border-color: #c5e2e8; }
+    .card.marsh { background: var(--marsh-soft); border-color: #c6dfc9; }
+    .card.amber { background: var(--amber-soft); border-color: #f3d4b8; }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--ocean);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.98rem;
+      color: #2b3c47;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .card.amber ul.clean li::before { background: var(--amber); }
+    .card.marsh ul.clean li::before { background: var(--marsh); }
+
+    /* Big stats */
+    .stat-num {
+      font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+      font-weight: 800;
+      color: var(--ocean);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .stat-num.amber { color: var(--amber); }
+    .stat-num.teal { color: var(--teal); }
+    .stat-num.marsh { color: var(--marsh); }
+
+    .stat-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    /* Diagram box */
+    .diagram-box {
+      background: #f8fbfc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-left: 4px solid var(--teal);
+      background: var(--teal-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+      color: var(--ocean);
+      font-weight: 600;
+    }
+
+    .callout.marsh {
+      border-left-color: var(--marsh);
+      background: var(--marsh-soft);
+      color: #1e462c;
+    }
+
+    .source-foot {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Step pill */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ocean);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Bottom controls */
+    .controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    button.nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ocean);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.nav-btn:hover:not(:disabled) {
+      background: var(--ocean);
+      color: #fff;
+      border-color: var(--ocean);
+    }
+
+    button.nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #cbd5db;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: var(--teal);
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .slide, .slide-cover {
+        padding: 26px 22px;
+        min-height: auto;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .stage {
+        padding: 14px 12px 88px;
+        align-items: flex-start;
+      }
+      .topbar {
+        padding: 10px 16px;
+      }
+      .hint {
+        display: none;
+      }
+      .controls {
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>演化地景：沿海城市韌性科普簡報</span>
+    </div>
+    <div class="page-badge" id="pageIndicator">1 / 10</div>
+  </header>
+
+  <main class="stage">
+    <div class="deck" id="deck">
+
+      <!-- Slide 1: Cover -->
+      <section class="slide slide-cover active" data-title="封面">
+        <div class="kicker">空間設計科普導讀</div>
+        <h1>演化地景：<br />當沿海城市學會「與海共生」</h1>
+        <p class="lead">
+          面對海平面上升與越來越猛烈的暴雨，海岸城市一定要把海堤越蓋越高嗎？這份簡報帶你用看懂日常空間的角度，認識如何從「跟水硬碰硬」轉向「留出會呼吸的緩衝地景」。
+        </p>
+        <div class="cover-tags">
+          <span class="tag">01 破題：海堤越蓋越高的盲點</span>
+          <span class="tag">02 轉向：什麼是演化地景</span>
+          <span class="tag">03 實踐：英國・紐西蘭・美國・荷蘭・香港</span>
+          <span class="tag">04 願景：台灣沿海聚落的共生路線</span>
+        </div>
+        <div class="cover-note">
+          <span>資料來源：專案知識庫（wiki/）實證案例與《國家氣候變遷科學報告 2024》整理</span>
+          <span>操作提示：可用鍵盤 ← / → 鍵或下方按鈕切換投影片</span>
+        </div>
+      </section>
+
+      <!-- Slide 2: Pain point 1 -->
+      <section class="slide" data-title="夾心餅乾困境">
+        <div class="kicker warn">01｜破題痛點</div>
+        <h2>為什麼海堤不能「越蓋越高」就好？</h2>
+        <p class="lead">
+          很多人直覺認為海水漲上來，只要把水泥牆加高就安全了；但科學與工程實務發現，僵硬的高牆反而會製造出「夾心餅乾困境」。
+        </p>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 820 205" role="img" aria-label="自然海岸與僵硬海堤對比圖解">
+            <!-- Left: Natural -->
+            <rect x="8" y="8" width="388" height="188" rx="12" fill="#eef6f2" stroke="#c5dfd0" />
+            <text x="24" y="34" font-size="15" font-weight="700" fill="#1e462c">自然海岸：濕地有空間往內陸「搬家」</text>
+            <path d="M 24 145 Q 115 142 195 112 T 378 82 L 378 178 L 24 178 Z" fill="#d7c9ab" />
+            <path d="M 24 128 Q 90 122 145 128 L 145 146 L 24 146 Z" fill="#2a869a" opacity="0.82" />
+            <path d="M 145 128 Q 200 108 245 104 L 245 130 L 145 142 Z" fill="#5b966b" opacity="0.88" />
+            <text x="50" y="166" font-size="12" fill="#0f3b52" font-weight="700">海水上升</text>
+            <text x="155" y="166" font-size="12" fill="#1e462c" font-weight="700">鹽沼濕地（天然消浪墊）</text>
+            <path d="M 225 90 L 290 76" stroke="#3f7652" stroke-width="3" marker-end="url(#arrowG)" />
+            <text x="255" y="68" font-size="12" fill="#1e462c" font-weight="700">往內陸自然遷移</text>
+
+            <!-- Right: Hard wall -->
+            <rect x="424" y="8" width="388" height="188" rx="12" fill="#fdf3ea" stroke="#f0d3b6" />
+            <text x="440" y="34" font-size="15" font-weight="700" fill="#9c480a">硬水泥海堤：濕地被夾在中間淹沒消失</text>
+            <path d="M 440 148 L 620 148 L 620 178 L 440 178 Z" fill="#d7c9ab" />
+            <rect x="615" y="70" width="24" height="108" fill="#7c878e" rx="3" />
+            <rect x="639" y="110" width="155" height="68" fill="#efe6d4" />
+            <path d="M 440 112 Q 530 105 615 112 L 615 148 L 440 148 Z" fill="#2a869a" opacity="0.88" />
+            <text x="466" y="135" font-size="12" fill="#ffffff" font-weight="700">海水夾擊 &amp; 濕地被溺斃</text>
+            <text x="605" y="58" font-size="12" fill="#555" font-weight="700">死守海堤</text>
+            <text x="655" y="148" font-size="12" fill="#9c480a" font-weight="700">大浪直接拍打堤防</text>
+
+            <defs>
+              <marker id="arrowG" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#3f7652" />
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>1. 緩衝濕地被「夾扁消失」</h3>
+            <p>潮間帶鹽沼本來像海綿一樣吸收海浪力量；但固定海堤擋住退路，海水一漲就把濕地夾在中間淹沒（英國艾塞克斯郡 20 年內就流失高達 60% 鹽沼）。</p>
+          </div>
+          <div class="card">
+            <h3>2. 老海堤越修越貴、風險越集中</h3>
+            <p>失去前方濕地消浪後，巨浪直接撞擊堤防，老舊海堤（如百年以上土堤）維護費飆升；加上城市過度依賴高堤防護，一旦越波便釀成更嚴重災害。</p>
+          </div>
+        </div>
+        <div class="source-foot">依據知識庫：`hazards/coastal_squeeze_and_slr.md`、`cases/abbotts_hall.md`</div>
+      </section>
+
+      <!-- Slide 3: Pain point 2 - Taiwan reality -->
+      <section class="slide" data-title="台灣的海岸挑戰">
+        <div class="kicker warn">01｜台灣現場</div>
+        <h2>台灣沿海正面臨哪些實際威脅？</h2>
+        <p class="lead">
+          依據《國家氣候變遷科學報告 2024》，台灣不只是海水變高，還同時面對強風巨浪與地底下排水失靈的複合考驗。
+        </p>
+
+        <div class="grid-3">
+          <div class="card teal">
+            <div class="stat-num teal">+20 ~ 34.5 cm</div>
+            <div class="stat-label">台灣海平面推估上升高度</div>
+            <p>全球暖化 1.5°C 至 2.0°C 時台灣海水預計上升 20 至 34.5 公分；本世紀末基隆與高雄更可能上升約 0.41 至 0.82 公尺。</p>
+          </div>
+          <div class="card amber">
+            <div class="stat-num amber">2.71% → 4.30%</div>
+            <div class="stat-label">雲林縣淹沒面積全臺最高</div>
+            <p>海水上漲配合大潮時，雲林、彰化、嘉義與台南的沿岸魚塭、濕地與海埔新生地首當其衝，局部淹水深度可超過 2 公尺。</p>
+          </div>
+          <div class="card">
+            <div class="stat-num">+12.5%</div>
+            <div class="stat-label">強暴潮海岸線長度增加</div>
+            <p>極端颱風情境下，面臨超過 1.2 公尺颱風暴潮的海岸線增加 12.5%，面臨 12 公尺以上巨浪的海岸線也增加 3.6%。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          隱藏危機：海水變高還會墊高「地下水位」，讓原本靠高低差排水的地下雨水與污水管線排不出去，市區遇到大雨就容易從內部淹水！
+        </div>
+        <div class="source-foot">依據知識庫：`sources/tw_climate_report_2024_ch04_3_coast.md`、`sources/tw_climate_report_2024_overview.md`、`cases/petone_water_network_dapp.md`</div>
+      </section>
+
+      <!-- Slide 4: Core shift -->
+      <section class="slide" data-title="什麼是演化地景">
+        <div class="kicker green">02｜核心思維轉向</div>
+        <h2>什麼是「演化地景（Evolving Landscape）」？</h2>
+        <p class="lead">
+          不再把海岸線當成「永遠不能移動的水泥線」，而是把土地視為一個會隨潮汐、雨量與時間一起呼吸調整的有機系統。
+        </p>
+
+        <div class="grid-2">
+          <div class="card amber">
+            <h3>傳統做法：死守對抗</h3>
+            <ul class="clean">
+              <li>假設氣候穩定，蓋一座固定高度的水泥堤防想撐一輩子。</li>
+              <li>把水流藏進看不見的地下箱涵，日常完全感受不到水的存在。</li>
+              <li>把所有預算一次砸在永久硬工程，未來海水再漲就被「鎖死」很難改。</li>
+            </ul>
+          </div>
+          <div class="card marsh">
+            <h3>演化地景：順應與動態調適</h3>
+            <ul class="clean">
+              <li><strong>還空間給水</strong>：主動退讓部分低窪邊界，復育濕地或蓄水公園吸收衝擊。</li>
+              <li><strong>照時間分段調整</strong>：設定清楚的「水位門檻」，時間到了就順勢切換空間用途。</li>
+              <li><strong>讓生活與記憶留下</strong>：在空間轉型中整合社區日常活動、工作坊共創與在地文化記憶。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="source-foot">依據知識庫：`concepts/managed_coastal_realignment.md`、`concepts/dapp_and_managed_retreat.md`、`concepts/adaptive_governance_panarchy.md`</div>
+      </section>
+
+      <!-- Slide 5: Case 1 Abbotts Hall -->
+      <section class="slide" data-title="英國雅培廳：海堤開窗">
+        <div class="kicker green">03｜國際實踐 1：海岸退縮與自然消浪</div>
+        <h2>英國雅培廳：聰明退一步的「海堤開窗計畫」</h2>
+        <p class="lead">
+          英國黑水河口的雅培廳保護區面對 3.5 公里長、已有 300–400 年歷史的老舊海堤，選擇放棄天價修堤費，改為「故意破堤」讓大自然幫忙守衛海岸。
+        </p>
+
+        <div class="grid-3">
+          <div class="card teal">
+            <h3>怎麼動手術？</h3>
+            <ul class="clean">
+              <li>先做 2 年水流模擬，確定不影響周邊航道。</li>
+              <li>在兩側退後位置先築起「側翼保護矮堤」，確保鄰近私人農地不淹水。</li>
+              <li>在舊海堤開挖 <strong>5 處裂口</strong>並預挖樹枝狀潮溝，引潮復育鹽沼濕地。</li>
+            </ul>
+          </div>
+          <div class="card marsh">
+            <h3>帶來什麼回報？</h3>
+            <ul class="clean">
+              <li>鹽沼植物與泥灘大幅消散海浪能量，化解「夾心餅乾困境」。</li>
+              <li>成為鱸魚、鯡魚等 <strong>16 種以上魚類的天然育幼場</strong>與候鳥驛站。</li>
+              <li>近年推動全區再野化與自然生態補償，預計轉型為社區教育與身心健康空間。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>算給你看：省錢又顧人情</h3>
+            <ul class="clean">
+              <li>土地成本 270 萬英鎊，但<strong>破堤工程調整只花 64.5 萬英鎊</strong>。</li>
+              <li>把低度開發區省下的修堤預算，集中保護無法搬遷的高價值都市與港口。</li>
+              <li>保留羅馬時代製鹽遺跡「紅丘」，並從計畫初期就找社區與企業充分溝通。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="source-foot">依據知識庫：`cases/abbotts_hall.md`（註：首次大潮淹沒約 48.6 公頃農地，最終整體恢復含草地與過渡棲地達 80 公頃）</div>
+      </section>
+
+      <!-- Slide 6: Case 2 Petone & Blue Acres -->
+      <section class="slide" data-title="分期退讓與買斷緩衝">
+        <div class="kicker green">03｜國際實踐 2：不鎖死未來的退縮智慧</div>
+        <h2>當聚落非退不可：分期地圖與收購緩衝</h2>
+        <p class="lead">
+          「退縮」不是一夕之間叫大家搬家，而是透過清楚的階段預警與公私協力機制，讓城市和居民都有時間從容轉身。
+        </p>
+
+        <div class="grid-2">
+          <div class="card teal">
+            <h3>紐西蘭佩托尼：替城市畫「氣象劇本切換地圖」</h3>
+            <ul class="clean">
+              <li><strong>先算好失效底線</strong>：預先找出海水漲到 <strong>+30 公分、+50 公分</strong>時，哪些地下排水管會失去功能。</li>
+              <li><strong>地下管網與地上社區同步調整</strong>：不在註定淹水的區段砸錢蓋永久重型管線，把預算留給可切換的退縮路徑。</li>
+              <li><strong>視覺化溝通</strong>：將分期路徑畫成地圖，讓居民與水務單位提早看懂土地轉型訊號，逐步調整預算與生活安排。</li>
+            </ul>
+          </div>
+          <div class="card marsh">
+            <h3>美國木橋鎮藍田計畫：買下風險屋，變成公園與濕地</h3>
+            <ul class="clean">
+              <li><strong>專款買斷高風險地塊</strong>：1995 年起由政府收購一再淹水的 <strong>48 公頃</strong>房產並拆除房屋。</li>
+              <li><strong>土地永久禁建</strong>：將產權交給州政府，不再允許災後原地重建，徹底切斷重複受災輪迴。</li>
+              <li><strong>雙重功能新生</strong>：空出的土地復育為鹽沼與氾濫平原，平時是居民休閒綠地，風暴來時成為天然緩衝墊。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="source-foot">依據知識庫：`cases/petone_water_network_dapp.md`、`cases/blue_acres_woodbridge.md`、`concepts/dapp_and_managed_retreat.md`</div>
+      </section>
+
+      <!-- Slide 7: Case 3 Benthemplein -->
+      <section class="slide" data-title="鹿特丹水廣場">
+        <div class="kicker green">03｜國際實踐 3：都市空間疊合</div>
+        <h2>荷蘭鹿特丹水廣場：平時打球、雨天蓄水的「兩用客廳」</h2>
+        <p class="lead">
+          在高密度城市中心找不到空地退縮怎麼辦？荷蘭設計團隊把「滯洪池」變成社區最受歡迎的日常廣場。
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>空間巧思：「讓水流繞道而行」</h3>
+            <ul class="clean">
+              <li><strong>乾燥時（大多數日子）</strong>：是青少年最愛的籃球場、排球場、滑板與聚會階梯，還有綠意休憩角落。</li>
+              <li><strong>暴雨時</strong>：透過幾何不鏽鋼導水槽把屋頂與路面雨水引進不同深度的下沉水池暫存，讓排水過程變成看得見的趣味風景，雨停後再緩慢排放或滲透。</li>
+            </ul>
+          </div>
+          <div class="card teal">
+            <h3>制度與人情：水利預算＋三場共創工作坊</h3>
+            <ul class="clean">
+              <li><strong>跨部門借錢蓋公園</strong>：打破水利與景觀預算分家，主要用「水務管理預算與氣候創新補助」打造高品質公共空間。</li>
+              <li><strong>納入真實生活與信仰</strong>：透過 3 場工作坊與周邊學校、劇院、健身房、居民及教堂共創，甚至特別設計了可舉辦儀式的戶外「洗禮池」。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout marsh">
+          核心啟發：當滯洪設施從地底黑盒子走向地表，居民就能在日常生活中真正理解並愛上「會接住雨水的空間」。
+        </div>
+        <div class="source-foot">依據知識庫：`cases/watersquare_benthemplein.md`</div>
+      </section>
+
+      <!-- Slide 8: Case 4 Hong Kong AVA -->
+      <section class="slide" data-title="海濱留風廊道">
+        <div class="kicker green">03｜國際實踐 4：海濱城鎮的微氣候</div>
+        <h2>香港高密度通風指南：幫海風留一條「回家走廊」</h2>
+        <p class="lead">
+          氣候變遷不只帶來水患，台灣測站觀測也顯示風速正在減弱、夏季越來越悶熱。沿海聚落同樣需要「會通風的空間設計」。
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. 臨海別蓋「屏風樓」</h3>
+            <p>海濱是海陸風吹進城鎮的大門。如果第一排蓋滿連綿高樓或封閉商場基座，涼爽海風就會被擋在港邊，後方老街更悶熱。</p>
+          </div>
+          <div class="card teal">
+            <h3>2. 把公園串成「海風走廊」</h3>
+            <p>將海濱廣場、線性綠帶與主要道路對齊盛行風向（夾角小於 30 度），採迎風低、背風高的階梯高度，把海風一路帶進內陸。</p>
+          </div>
+          <div class="card marsh">
+            <h3>3. 選對樹與鋪面</h3>
+            <p>種植樹冠寬闊的高大喬木遮蔭，但避免密實低矮灌木堵住行人高度的微風；搭配淺色高反射鋪面與水體一起幫街道降溫。</p>
+          </div>
+        </div>
+        <div class="source-foot">依據知識庫：`concepts/urban_ventilation_and_ava.md`、`sources/ng_2009_hk_ava.md`、`sources/tw_climate_report_2024_overview.md`（第 2.4、3.6.1 節）</div>
+      </section>
+
+      <!-- Slide 9: Taiwan Vision -->
+      <section class="slide" data-title="台灣沿海共生願景">
+        <div class="kicker">04｜在地空間轉譯（基於知識庫案例推演）</div>
+        <h2>台灣沿海聚落，未來如何學會「與海共生」？</h2>
+        <p class="lead">
+          綜合知識庫對雲林、彰化、嘉義、台南等低窪漁村與台灣海濱城鎮的觀察，我們整理出四個可以落地的空間策略方向：
+        </p>
+
+        <div class="grid-4">
+          <div class="card marsh">
+            <h3><span class="step-badge">1</span> 側翼護堤保聚落、邊緣魚塭還潮水</h3>
+            <p>在聚落核心與仍在養殖的魚塭外緣設內陸小護堤保平安，將低效或棄養的邊緣魚塭／鹽田開挖潮溝引潮，轉為消浪濕地與漁業育幼場。</p>
+          </div>
+          <div class="card teal">
+            <h3><span class="step-badge">2</span> 對準水位門檻，停止盲目硬工程</h3>
+            <p>對接台灣升溫後 20–34.5 公分的海平面上升趨勢，畫出聚落「分期轉型地圖」；不把預算鎖死在高風險末梢地下管線，保留逐步微調彈性。</p>
+          </div>
+          <div class="card">
+            <h3><span class="step-badge">3</span> 讓廟埕與漁港成為「顯水又透風」的客廳</h3>
+            <p>把滯洪設施與排水動線結合廟埕、漁港廣場及海風走廊：旱時遮蔭聚會與迎海風，雨時看得見水流儲蓄，並保留曬鹽與漁村記憶。</p>
+          </div>
+          <div class="card amber">
+            <h3><span class="step-badge">4</span> 把「人情與生計」放回計畫第一天</h3>
+            <p>台灣科學報告指出法規在地方常卡在「民眾觀感與產業轉型」。必須從初期就與漁民、居民共創替代生計（如生態旅遊與補償），才能走得長久。</p>
+          </div>
+        </div>
+        <div class="source-foot">註：本頁策略係依 `wiki/` 中各案例 `[設計推論]` 及報告第 4.3.4.3 節綜合整理；知識庫目前尚未收錄單一特定基地（如澳底）之實測資料，故以台灣沿海通則呈現。</div>
+      </section>
+
+      <!-- Slide 10: Conclusion & Wiki Index -->
+      <section class="slide" data-title="總結與知識來源">
+        <div class="kicker">05｜結語與知識庫查證</div>
+        <h2>真正的海岸韌性，是空間與人心一起學會轉彎</h2>
+        <p class="lead">
+          從英國鹽沼、紐西蘭分期管線、美國買斷公園、荷蘭水廣場到香港海風走廊，我們看見好設計不只是「擋住災害」，而是把水與風重新編織進有溫度的地方生活裡。
+        </p>
+
+        <div class="grid-2">
+          <div class="card teal">
+            <h3>本簡報取材之案例與課題（wiki/）</h3>
+            <ul class="clean">
+              <li><code>hazards/coastal_squeeze_and_slr.md</code>（沿岸擠壓與台灣海平面趨勢）</li>
+              <li><code>cases/abbotts_hall.md</code>（英國雅培廳沿岸調整與再野化）</li>
+              <li><code>cases/petone_water_network_dapp.md</code>（紐西蘭管網分期撤退）</li>
+              <li><code>cases/blue_acres_woodbridge.md</code>（美國藍田收購計畫）</li>
+              <li><code>cases/watersquare_benthemplein.md</code>（荷蘭鹿特丹水廣場）</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>本簡報取材之理論與報告來源（wiki/）</h3>
+            <ul class="clean">
+              <li><code>sources/tw_climate_report_2024_overview.md</code> &amp; <code>ch04_3_coast.md</code></li>
+              <li><code>concepts/managed_coastal_realignment.md</code> &amp; <code>rewilding_and_bng.md</code></li>
+              <li><code>concepts/dapp_and_managed_retreat.md</code>（動態調適路徑與撤退）</li>
+              <li><code>concepts/urban_ventilation_and_ava.md</code>（都市通風與海風走廊）</li>
+              <li><code>concepts/adaptive_governance_panarchy.md</code>（調適性治理節奏）</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="controls">
+    <div class="btn-group">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="上一頁">← 上一頁</button>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="下一頁">下一頁 →</button>
+    </div>
+
+    <div class="dots" id="dots" aria-label="投影片快速跳轉"></div>
+
+    <div class="hint">鍵盤 ← / → 切換頁數</div>
+  </footer>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const pageIndicator = document.getElementById('pageIndicator');
+      const progressFill = document.getElementById('progressFill');
+      const dotsContainer = document.getElementById('dots');
+      let current = 0;
+
+      // Build dot indicators
+      slides.forEach((slide, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot';
+        dot.setAttribute('aria-label', `前往第 ${idx + 1} 頁：${slide.dataset.title || ''}`);
+        dot.addEventListener('click', () => goTo(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.querySelectorAll('.dot'));
+
+      function render() {
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+        const total = slides.length;
+        pageIndicator.textContent = `${current + 1} / ${total}`;
+        progressFill.style.width = `${((current + 1) / total) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === total - 1;
+      }
+
+      function goTo(index) {
+        const next = Math.max(0, Math.min(slides.length - 1, index));
+        if (next !== current) {
+          current = next;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          if (e.key === ' ' && document.activeElement.tagName === 'BUTTON') return;
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goTo(slides.length - 1);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
